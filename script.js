@@ -1,4 +1,4 @@
-const SERVER_IP = "YOUR_LAPTOP_IP_HERE";
+const SERVER_IP = "YOUR_SERVER_IP_HERE";
 const BASE_URL = `http://${SERVER_IP}:8000`;
 
 const video = document.getElementById("video");
@@ -102,7 +102,7 @@ async function uploadAndProcess() {
     console.error(error);
     setLoading(false);
     setStatus(
-      "Server Unreachable or upload failed. Check laptop backend and Wi-Fi.",
+      "Server Unreachable or upload failed. Check laptop/pc backend and Wi-Fi.",
       true
     );
   }
