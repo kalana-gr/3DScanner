@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Scan Capture</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: #f8fafc;
+      }
+
+      .container {
+        max-width: 560px;
+        margin: 0 auto;
+        padding: 16px;
+      }
+
+      h1 {
+        margin: 0 0 16px;
+        font-size: 1.4rem;
+        text-align: center;
+      }
+
+      .preview-wrap {
+        border: 1px solid #334155;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #000;
+      }
+
+      video {
+        width: 100%;
+        display: block;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+      }
+
+      .controls {
+        margin-top: 16px;
+        display: grid;
+        gap: 12px;
+      }
+
+      button {
+        width: 100%;
+        min-height: 54px;
+        border: none;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      #captureBtn {
+        background: #2563eb;
+        color: #fff;
+      }
+
+      #startBtn {
+        background: #16a34a;
+        color: #fff;
+      }
+
+      button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .counter {
+        text-align: center;
+        padding: 10px;
+        border-radius: 10px;
+        background: #1e293b;
+        font-weight: 600;
+      }
+
+      .status {
+        margin-top: 16px;
+        min-height: 24px;
+        text-align: center;
+      }
+
+      .error {
+        color: #fda4af;
+      }
+
+      .spinner {
+        width: 32px;
+        height: 32px;
+        border: 4px solid #334155;
+        border-top-color: #f8fafc;
+        border-radius: 50%;
+        margin: 12px auto;
+        animation: spin 1s linear infinite;
+        display: none;
+      }
+
+      .spinner.show {
+        display: block;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <h1>Phone 3D Scan Capture</h1>
+
+      <section class="preview-wrap">
+        <video id="video" autoplay playsinline muted></video>
+      </section>
+
+      <section class="controls">
+        <button id="captureBtn" type="button">Capture</button>
+        <div class="counter" id="photoCounter">Photos captured: 0</div>
+        <button id="startBtn" type="button">Start 3D Process</button>
+      </section>
+
+      <div id="spinner" class="spinner" aria-hidden="true"></div>
+      <p id="statusText" class="status"></p>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
